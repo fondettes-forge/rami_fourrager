@@ -1,7 +1,10 @@
 # Ticket 13 — Grange : réorganiser la liste des stocks
 
 > Ticket source : [Rami-liste-tickets.md](Rami-liste-tickets.md) §13.
-> Statut : **✅ Implémenté (2026-11-17)** · Priorité : **basse** · Type : correction
+> Statut : **✅ Implémenté (2026-11-17)** · **recette 2026-11-27 : KO** —
+> (a) « autres stock » : mettre une majuscule (→ « Autres stocks ») ;
+> (b) envisager d'enlever « autres stocks » de la liste.
+> Priorité : **basse** · Type : correction
 > Seche lié : ticket **12** (si Option 2 ajoute `RT`, l'ordre est impacté) ·
 > ticket **8** (ajout de `STRAW` dans `barnStockItems` — STRAW conservé en fin)
 > Date de l'analyse : 2026-11-16

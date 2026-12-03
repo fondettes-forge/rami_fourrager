@@ -1,7 +1,10 @@
 # Ticket 5 — Mes cartes rations : dupliquer / adapter une carte existante
 
 > Ticket source : [Rami-liste-tickets.md](Rami-liste-tickets.md) §5.
-> Statut : **✅ Implémenté** · Priorité : **moyenne** · Type : nouveauté
+> Statut : **✅ Implémenté** · **recette 2026-11-27 : KO à améliorer** —
+> la duplication fonctionne, mais il faut appliquer le **pattern de duplication des valeurs**
+> des baguettes et des profils (choisir une carte source dans le formulaire, comme le ticket 1a)
+> Priorité : **moyenne** · Type : nouveauté
 > Seche lié : ticket **1** (la carte dupliquée doit être distribuable — déjà corrigé)
 > Date de l'analyse : 2026-11-16 · Mise à jour : 2026-11-18 (implémenté)
 

@@ -1,7 +1,12 @@
 # Ticket 8 — Paille : aucune paille consommée (logement ET alimentation)
 
 > Ticket source : [Rami-liste-tickets.md](Rami-liste-tickets.md) §8.
-> Statut : **à traiter** · Priorité : **haute** · Type : bug
+> Statut : **✅ Implémenté** · **recette 2026-11-27 : KO mais en cours (faire le point)** —
+> même bloc paille que le ticket 2 : voir [ticket-2](ticket-2-paille-stocks-couts.md)
+> (points (a)–(d) : cohabitation stock paille Grange / aliment, création comme les autres
+> stocks, 2 flux paille aliment/logement, bug conso paille aliment + ligne logement manquante
+> en STOCKS ET COUTS). Le crash `soldedStock.RT` est corrigé (ticket 12 §8).
+> Priorité : **haute** · Type : bug
 > Seche liée : ticket **2** (même bloc paille, à traiter de concert) · ticket **3** (unités)
 > Date de l'analyse : 2026-11-16
 

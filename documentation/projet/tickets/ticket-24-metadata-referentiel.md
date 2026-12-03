@@ -1,7 +1,11 @@
 # Ticket 24 — Métadonnées référentiel (résumé baguette + doc injecteur)
 
 > Ticket source : [Rami-liste-tickets.md](Rami-liste-tickets.md) §24.
-> Statut : **en cours** · Priorité : **haute** · Type : nouvelle fonctionnalité
+> Statut : **✅ Implémenté (2026-11-24)** · **recette 2026-11-27 : KO** —
+> la source et la description s'affichent bien dans le **workspace** (Mes configurations)
+> mais **pas ailleurs** (ex. tooltips des selects Site / Année climatique du formulaire baguette,
+> tooltip du libellé de l'aliment dans les tables Troupeau — points 3 et 4 de la recette).
+> Priorité : **haute** · Type : nouvelle fonctionnalité
 > Date de l'analyse : 2026-11-18
 >
 > **2026-11-23** : la **suppression** du référentiel est retirée du périmètre →

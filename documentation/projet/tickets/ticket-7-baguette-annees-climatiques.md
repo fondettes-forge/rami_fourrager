@@ -1,7 +1,17 @@
 # Ticket 7 — Nouvelle baguette : décliner entre années climatiques
 
 > Ticket source : [Rami-liste-tickets.md](Rami-liste-tickets.md) §7.
-> Statut : **✅ Implémenté** (B1 + B3, sans l'option 2.3) · Priorité : **moyenne** · Type : nouveauté
+> Statut : **✅ Implémenté** (B1 + B3, sans l'option 2.3) · **recette 2026-11-27 : KO** —
+> rework UI à prévoir :
+> (a) revoir la mise en page « tout à gauche » ;
+> (b) le sélecteur de baguettes à gauche = **baguette source** : cliquer « Copier » remplit le
+> formulaire de droite ;
+> (c) **définir la destination dans un autre composant** que celui de la sélection de la source ;
+> (d) pouvoir **réattribuer à n'importe quel site** et à n'importe quelle année climatique d'un
+> site sélectionné ;
+> (e) **à la modification** : pouvoir changer l'année climatique d'un site sélectionné, donc
+> changer de site et de l'année climatique associée au nouveau site.
+> Priorité : **moyenne** · Type : nouveauté
 > Date de l'analyse : 2026-11-16 · Implémenté : 2026-11-24
 
 ---

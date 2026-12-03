@@ -1,7 +1,9 @@
 # Ticket 20 — Formulaire gestion sites (création / mise à jour / suppression)
 
 > **Provenance** : Devis 2025 (R27) — `2025081803D_devis_Antoine_Savoie_inrae_evolution_sites`
-> Statut : **✅ Implémenté** (2026-11-25) · Priorité : **haute** · Type : nouvelle fonctionnalité
+> Statut : **✅ Implémenté** (2026-11-25) · **recette 2026-11-27 : KO** —
+> (sans détail pour l'instant — à préciser : quel point de la recette échoue ?)
+> Priorité : **haute** · Type : nouvelle fonctionnalité
 > Date de l'analyse : 2026-11-18
 
 ---

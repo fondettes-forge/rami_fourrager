@@ -1,7 +1,12 @@
 # Ticket 1 — Carte ration ajoutée introuvable (Troupeau\lot et Grange)
 
 > Ticket source : [Rami-liste-tickets.md](Rami-liste-tickets.md) §1 (doublon §6).
-> Statut : **à traiter** · Priorité : **haute** · Type : bug
+> Statut : **✅ Implémenté** · **recette 2026-11-27 : KO** — reste à faire :
+> (a) pouvoir **choisir une carte ration à copier** dans le formulaire de création
+> (comme pour les baguettes) — le bouton « copier » du ticket 5 seul ne suffit pas ;
+> (b) afficher le **code de stock en bout de ligne** dans le select « stock
+> correspondant » (ex. « Foin (FH) »).
+> Priorité : **haute** · Type : bug
 > Date de l'analyse : 2026-11-16
 
 ---

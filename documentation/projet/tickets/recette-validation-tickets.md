@@ -25,13 +25,13 @@
 > régressions de ces changements.
 
 ---
-
+TODO:
 on a un irrigable à "" au lieu de null
 null dans farming méthode au lieu de string
 
 il faut améliorer les commandes make d'update pour pouvoir update un seul fichier avec son nom et non mapping-all
 
-problème de création des sitres et des années climatiques dans le workspace
+
 
 ## Ticket 1 (+6) — Carte ration introuvable
 
@@ -43,9 +43,12 @@ problème de création des sitres et des années climatiques dans le workspace
 | 4   | Distribuer la carte à un lot sur une période → _Bilan → Stocks et coûts_                                                        | la consommation du code **FH** reflète la distribution                                  |
 | 5   | _(fix C3)_ _Troupeau → lot → Ajouter un concentré_                                                                              | un concentré custom créé apparaît (pas de doublon, pas de confusion avec les fourrages) |
 
-on peut pas copier depuis une autre carte ration, les codes doivent être affiché dans le select
+>validation :  KO
+	 - on peut pas copier depuis une autre carte ration mais il faut pourvoir choisir une carte ration à copier dans le formulaire de création comme pour les baguettes.
+	- les codes du stock correspondant doivent être affiché dans le select en bout de ligne>
 
-OK
+
+
 
 ---
 
@@ -60,15 +63,12 @@ OK
 | 5   | **Stock final**                                                                              | = stock initial + production − (conso aliment + conso logement) ; pas de double comptage dans les totaux/coûts  |
 | 6   | Graphique « Evolution des stocks » de la Grange                                              | affiche la paille                                                                                               |
 
-PAS OK mais en cours faire le point
-A vérifier, de quel paille on parle dans Stock de paille disponible au 1er janvier et on peut ajouté de la paille aliment. comment les deux cohabitent-tils ?
+validation : KO mais en cours faire le point
+> 	- A vérifier, de quel paille on parle dans Stock de paille disponible au 1er janvier et on peut ajouté de la paille aliment. comment les deux cohabitent-tils ?
+	- la paille et les concentré de la grange doivent être créé de la même manière que touty les autre stocks
+	- il faut véritablement 2 flux les aliments paille, des pailles logements et des paille aliment, les pailles aliments aparaisse dans le tableau des stocks et et le paille logment à part
+	- on a un conflit et un bug dans stock et cout la paille aliment n'est pas consommée et il manque la ligne paille logement
 
-la paille et les concentré de la grange doivent être créé de la même manière que touty les autre stocks
-
-il faut véritablement 2 flux les aliments paille, des pailles logements et des paille aliment, les pailles aliments aparaisse dans le tableau des stocks et et le paille logment à part
-on a un conflit et un bug
-
-dans stock et cout la paille aliment n'est pas consommée et il manque la ligne paille logement
 
 **fix soldedStock (2026-11-27, ticket 12 §8)** : le workspace de démo n'avait pas de `RT` dans `report.soldedStock` (créé avant le ticket 12) → `setReport` remplaçait tout le store → `state.soldedStock['RT'].purchaseCost` = `TypeError` au rendu du tableau. Correction : `setReport` fusionne désormais avec `defaultSoldedStock()` (codes absents comblés, valeurs saisies conservées). Voir ticket-12 §8.
 
@@ -83,8 +83,8 @@ dans stock et cout la paille aliment n'est pas consommée et il manque la ligne 
 | 3   | **Migration** : recharger un workspace ancien où le stock paille était saisi en kg (ex. 10 000) | converti en **10 t** à la charge ; une valeur ≤ 1000 (déjà en t) reste inchangée |
 | 4   | _(Backlog BL-1, non fait)_                                                                      | les céréales restent en **qtx** — vérifier que c'est bien le comportement actuel |
 
-PAS OK
-bug dans stock et cout avec de la paille
+>validation: KO
+	bug dans stock et cout avec de la paille
 
 ---
 
@@ -95,7 +95,7 @@ bug dans stock et cout avec de la paille
 | 1   | _Bilan_                 | ordre des onglets : **Stocks et coûts \| Travail \| Bilan Global**                              |
 | 2   | Parcourir les 3 onglets | chaque onglet charge et s'affiche correctement (pas de régression, le bilan global agrège bien) |
 
-OK
+>validation : OK
 
 ---
 
@@ -106,8 +106,8 @@ OK
 | 1                   | _Grange → Ajouter un stock_                                          | le select propose dans l'ordre : **Foin \| Foin de légumineuses \| Ensilage et enrub. d'herbe \| Ensilage de maïs et sorgho \| Ensilage de légumineuses \| Céréales en grain \| Protéagineux en grain \| autre stock** (Paille en fin) |
 | 2                   | Table des stocks + select « stock correspondant » des cartes rations | suivent le même ordre                                                                                                                                                                                                                  |
 | 3                   | Codes                                                                | **inchangés** → calculs/stocks inchangés (pas de régression)                                                                                                                                                                           |
-| OK mais à améliorer |
-
+| OK mais à améliorer |                                                                      |                                                                                                                                                                                                                                        |
+>validation: KO
 il manque une majuscule à autres stock
 on peut enlever autres stocks
 
@@ -128,7 +128,7 @@ on peut enlever autres stocks
 > Le **2.2 (retrait des Surfaces à Contraintes)** est un bonus **non fait** —
 > à valider avec Antoine avant implémentation.
 
-OK
+>validation: OK
 
 ---
 
@@ -178,13 +178,11 @@ OK
 | 4   | Enregistrer → datatable des baguettes du workspace                                                                               | la baguette est créée **sur l'année climatique de destination**                                                                                                                                                     |
 | 5   | _(Option 2.3, à clarifier avec Antoine)_                                                                                         | la déclinaison **depuis l'édition** d'une baguette existante n'est pas encore possible (bloc copier désactivé en édition)                                                                                           |
 
-KO
+>validation : KO
 il faut revoir l'UI , le fait d'avoir mis tout à gauche. le selecteur de baguettes à gauche est pour sélectionner la baguette source, on clic sur copier et ça rempli le formulaire de droite.
 il faut redéfinir la destination dans un autre composant que celui de la selection de la source.
-
 on doit pouvoir réattribuer à n'import quel site et n'importe quel année climatique d'un site sélectionné.
-
-à la modification on doit pouvoir changer la baguette d'année climatique d'un site sélectionné. donc on peut changer de site et d'année climatique associé au nouveau site.
+A la modification on doit pouvoir changer la baguette d'année climatique d'un site sélectionné. donc on peut changer de site et d'année climatique associé au nouveau site.
 
 ---
 
@@ -196,8 +194,10 @@ on doit pouvoir réattribuer à n'import quel site et n'importe quel année clim
 | 2   | Saisir une source (ex. « estimation ») et enregistrer                      | la baguette est créée avec sa source                                                                                                              |
 | 3   | DataTable des baguettes du workspace                                       | une colonne **« Source »** apparaît (entre « Nom » et « Actions ») et affiche la valeur saisie                                                    |
 | 4   | Backend (si référentiel déployé)                                           | après `alembic upgrade head` + re-seed, l'API `stic` renvoie `source` ; les baguettes du référentiel ont `source` vide (colonne vide dans le CSV) |
-| OK  |
-
+| OK  |                                                                            |                                                                                                                                                   |
+|     |                                                                            |                                                                                                                                                   |
+|     |                                                                            |                                                                                                                                                   |
+>validation: OK
 ---
 
 ## Ticket 19 — Graphique « pâture verte disponible et besoin du troupeau »
@@ -216,7 +216,8 @@ on doit pouvoir réattribuer à n'import quel site et n'importe quel année clim
 > à confirmer avec INRAE (Antoine) — si l'Excel est en kgMS/jour ou tMS, il faudra
 > ajuster le facteur d'affichage uniquement (getter `getPastureGreenComparison`).
 
-OK
+>validation: OK
+
 ---
 
 ## Ticket 4 — Bouton AJOUTER Présence
@@ -252,7 +253,7 @@ OK
 > `mergeLists`, ticket 1 §2.4). Le nom est préfixé « (copie) » pour que
 > l'utilisateur le renomme.
 
-OK mais à améliorer
+>validation: KO à améliorer
 la duplication fonctionne mais il faut appliquer aussi le pattern de duplication des valeurs comme pour les baguettes et les profils
 
 ---
@@ -336,7 +337,10 @@ la duplication fonctionne mais il faut appliquer aussi le pattern de duplication
 > `nutritional_values.source` (mapping existant, inchangé) ; la `source` des
 > baguettes / sites / années climatiques est lue sur l'entité.
 
-la source et la description s'affiche bien dans le worspace mais
+>validation: KO
+>la source et la description s'affiche bien dans le worspace mais pas ailleur.
+
+
 ---
 
 ## Ticket 21 — Duplication de simulation (« Enregistrer-sous »)
@@ -357,7 +361,7 @@ A revoir
 > La duplication est **locale au workspace** (pas de backend) — cohérent avec
 > l'architecture verrouillée. La copie est référencée par objet (pas d'`id`).
 
-bug : le formulaire de duplication ne se referme pas même avec le bouton annulé
+validation: KO bug : le formulaire de duplication ne se referme pas même avec le bouton annulé
 
 ---
 
@@ -379,6 +383,8 @@ bug : le formulaire de duplication ne se referme pas même avec le bouton annul�
 > custom sont dérivés à la volée (pattern `mergeListsById`, ticket 1 §2.4). La référence
 > des baguettes custom vers une année climatique custom reste cohérente via
 > `getClimaticYearById` / `getSiteByClimaticYearId` (base + custom).
+
+>validation : KO 
 
 ---
 

@@ -1,7 +1,18 @@
 # Ticket 2 — Paille non comptabilisée dans STOCKS et COUTS
 
 > Ticket source : [Rami-liste-tickets.md](Rami-liste-tickets.md) §2.
-> Statut : **à traiter** · Priorité : **haute** · Type : bug
+> Statut : **✅ Implémenté** · **recette 2026-11-27 : KO mais en cours (faire le point)** —
+> reste à traiter :
+> (a) clarifier la cohabitation « Stock de paille disponible au 1er janvier » (Grange) / paille
+> aliment distribuée ;
+> (b) créer la paille et les concentrés de la Grange **comme les autres stocks** (pas de champs
+> dédiés) ;
+> (c) **2 flux paille** : paille aliment (dans le tableau des stocks) / paille logement (à part) ;
+> (d) bug : en STOCKS ET COUTS, la paille aliment n'est pas consommée et la ligne paille logement
+> manque.
+> ⚠️ Le crash `soldedStock.RT` (bug d'affichage) est **corrigé** (ticket 12 §8, 2026-11-27) —
+> les points (a)–(d) concernent la **logique paille**, pas ce crash.
+> Priorité : **haute** · Type : bug
 > Seche liée : ticket **8** (même bloc paille — **traiter de concert**) · ticket **3** (unités)
 > Date de l'analyse : 2026-11-16
 

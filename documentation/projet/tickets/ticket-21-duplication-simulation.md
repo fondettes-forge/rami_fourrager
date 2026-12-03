@@ -1,7 +1,9 @@
 # Ticket 21 — Duplication de simulation (« Enregistrer-sous »)
 
 > **Provenance** : Devis 2025 (R29) — `2025081804D_devis_Antoine_Savoie_inrae_evolution_simulation`
-> Statut : **✅ Implémenté** (2026-11-25) · Priorité : **moyenne** · Type : nouvelle fonctionnalité
+> Statut : **✅ Implémenté** (2026-11-25) · **recette 2026-11-27 : KO** —
+> bug : le **formulaire de duplication ne se referme pas** même avec le bouton Annuler.
+> Priorité : **moyenne** · Type : nouvelle fonctionnalité
 > Date de l'analyse : 2026-11-18
 
 ---

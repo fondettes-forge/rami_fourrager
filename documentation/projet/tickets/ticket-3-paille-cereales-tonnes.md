@@ -1,7 +1,9 @@
 # Ticket 3 — Paille (et céréales) en tonnes
 
 > Ticket source : [Rami-liste-tickets.md](Rami-liste-tickets.md) §3.
-> Statut : **partiellement implémenté** (2.1 paille ✅ commité) · 2.2 céréales **à valider**
+> Statut : **partiellement implémenté** (2.1 paille ✅ commité) · 2.2 céréales **à valider** ·
+> **recette 2026-11-27 : KO** — bug dans STOCKS ET COUTS avec de la paille (même famille que
+> le ticket 2 : points (a)–(d) paille aliment / logement, voir [ticket-2](ticket-2-paille-stocks-couts.md))
 > Priorité : **moyenne** · Type : correction
 > Seche liés : tickets **2** et **8** (paille — traités avant ce ticket)
 > Date de l'analyse : 2026-11-16 · Implémentation 2.1 : 2026-11-17
