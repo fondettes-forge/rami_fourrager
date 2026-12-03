@@ -1,7 +1,7 @@
 # Ticket 11 — Assolement : compteur de surface utilisée (+ retrait contraintes)
 
 > Ticket source : [Rami-liste-tickets.md](Rami-liste-tickets.md) §11.
-> Statut : **✅ 2.1 implémenté** (compteur) · **2.2 en attente de validation** (bonus retrait contraintes)
+> Statut : **✅ 2.1 implémenté** (compteur) · **2.2 → [ticket 29](../ticket-29-retrait-contraintes-assolement.md)** (retrait contraintes, validé 2026-11-27)
 > Priorité : **moyenne** · Type : nouveauté
 > Date de l'analyse : 2026-11-16 · Mise à jour : 2026-11-18 (2.1 fait)
 

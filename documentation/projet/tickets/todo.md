@@ -1,2 +1,4 @@
+# TODO — Rami (tickets)
 
-dans assolement on enlève les surfaces à contraintes enlever les contraintes lors de la saisie des surfaces
+> Les TODO orphelins sont transformés en tickets (numérotation continue, 26+).
+> Dernier vidage : 2026-11-27 (→ tickets 26, 27, 28, 29).
