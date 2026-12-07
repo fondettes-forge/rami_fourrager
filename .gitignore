@@ -12,4 +12,5 @@ __pycache__/
 venv/
 .env.local
 .obsidian/
-devis_en_attente/
+# devis_en_attente/
+_admin/

@@ -33,6 +33,10 @@
 
 ### A. Corrections — devis `2025081801D` (correctifs)
 
+> **Rectif 2026-11-25** : ce devis **n'a pas été facturé** — c'est le **04D**
+> qui l'a été. La colonne « facture » = « en atente » du .ods (lignes 4–7) est
+> une erreur à corriger dans le fichier (déplacer le marquage sur la ligne 28).
+
 | Ligne | Item (résumé)                                                    | « fait » | Ticket | Statut  |
 | ----- | ---------------------------------------------------------------- | -------- | ------ | ------- |
 | 4     | Écarts de calcul couverture (arrondi Excel vs app, facteur 0,92) | **ok**   | —      | ✅ fait |
@@ -61,11 +65,11 @@
 
 ### C. Nouvelles fonctionnalités — devis `2025081803D` → `05D`
 
-| Ligne | Item (résumé)                                                             | « fait »               | Ticket                                                   | Statut                             |
-| ----- | ------------------------------------------------------------------------- | ---------------------- | -------------------------------------------------------- | ---------------------------------- |
-| 26    | Formulaire création/màj/suppression **site perso** (+ années climatiques) | — (p. « à voir », 2 j) | [ticket-20](tickets/ticket-20-gestion-sites.md)          | 📄 à implémenter                   |
-| 28    | **Duplication de simulation** (« Enregistrer-sous »)                      | — (p. 4, 1 j)          | [ticket-21](tickets/ticket-21-duplication-simulation.md) | 📄 à implémenter                   |
-| 30    | Page des **partenaires** — pop-up avec tous les logos                     | — (p. 6, 1 j)          | [ticket-25](tickets/ticket-25-page-partenaires.md)       | ⏳ au backlog ([BL-3](BACKLOG.md)) |
+| Ligne | Item (résumé)                                                             | « fait »               | Ticket                                                   | Statut                                   |
+| ----- | ------------------------------------------------------------------------- | ---------------------- | -------------------------------------------------------- | ---------------------------------------- |
+| 26    | Formulaire création/màj/suppression **site perso** (+ années climatiques) | — (p. « à voir », 2 j) | [ticket-20](tickets/ticket-20-gestion-sites.md)          | 📄 à implémenter                         |
+| 28    | **Duplication de simulation** (« Enregistrer-sous »)                      | — (p. 4, 1 j)          | [ticket-21](tickets/ticket-21-duplication-simulation.md) | ✅ devis **facturé** (rectif 2026-11-25) |
+| 30    | Page des **partenaires** — pop-up avec tous les logos                     | — (p. 6, 1 j)          | [ticket-25](tickets/ticket-25-page-partenaires.md)       | ⏳ au backlog ([BL-3](BACKLOG.md))       |
 
 > **Vérification R31** : `PartnersPage.vue` existe déjà avec **tous les logos**
 > (7 blocs : financeurs, partenaires projet, développement, partenaires
@@ -126,13 +130,15 @@
 
 ## 4. Couverture globale
 
-| Source                          | Items | Déjà faits (« fait » = ok) | À implémenter (tickets)    |
-| ------------------------------- | ----- | -------------------------- | -------------------------- |
-| Devis 01D (corrections)         | 4     | **4** (lignes 4–7)         | 0                          |
-| Devis 02D (UX/traductions)      | 14    | **11** (lignes 12, 14–23)  | **3** (tickets 17–19)      |
-| Devis 03D–05D (fonctionnalités) | 3     | 0                          | **3** (tickets 20, 21, 25) |
-| Hors devis (bas tableau)        | 4     | **1** (ligne 34)           | **3** (tickets 22–24)      |
-| Mail oct. 2026                  | 16    | —                          | 16 (tickets 1–16)          |
+| Source                       | Items | Déjà faits (« fait » = ok) | À implémenter (tickets) | Facturation                       |
+| ---------------------------- | ----- | -------------------------- | ----------------------- | --------------------------------- |
+| Devis 01D (corrections)      | 4     | **4** (lignes 4–7)         | 0                       | 📄 en attente (rectif 2026-11-25) |
+| Devis 02D (UX/traductions)   | 14    | **11** (lignes 12, 14–23)  | **3** (tickets 17–19)   | 📄 en attente                     |
+| Devis 03D (sites)            | 1     | 0                          | **1** (ticket 20)       | 📄 en attente                     |
+| Devis 04D (duplication simu) | 1     | 0                          | **1** (ticket 21)       | ✅ **facturé**                    |
+| Devis 05D (partenaires)      | 1     | 0                          | **1** (ticket 25)       | 📄 en attente                     |
+| Hors devis (bas tableau)     | 4     | **1** (ligne 34)           | **3** (tickets 22–24)   | 📄 en attente                     |
+| Mail oct. 2026               | 16    | —                          | 16 (tickets 1–16)       | —                                 |
 
 **Bilan** :
 
@@ -146,12 +152,15 @@
 
 ## 5. Prochaines étapes suggérées
 
-1. **Valider avec Antoine** les tickets 17–25 (priorités, périmètre, effort).
-2. **Prioriser** :
-   - **Fonctionnalités à forte valeur** (20 sites ~2 j, 24 métadonnées ~2 j,
-     21 duplication simu ~1 j) → à planifier.
+1. **Corriger le .ods** : colonne « facture » — le devis **facturé est le 04D**
+   (ligne 28), pas le 01D (lignes 4–7 « en atente » = erreur de marquage).
+   → voir [devis_en_attente/INDEX.md](../devis_en_attente/INDEX.md).
+2. **Valider avec Antoine** les tickets restants (priorités, périmètre, effort).
+3. **Prioriser** :
+   - **Fonctionnalités à forte valeur** (20 sites ~2 j, 24 métadonnées ~1 j,
+     21 duplication simu ~1 j — déjà facturé) → à planifier.
    - **UX rapides** (17 validation, 18 tooltip, 19 graph pâture, 25 pop-up
      partenaires) → à glisser.
    - **Feedback login** (23) → à corriger (bug utilisateur).
-3. **Confirmer** que les items « fait = ok » sont bien dans le code actuel
+4. **Confirmer** que les items « fait = ok » sont bien dans le code actuel
    (vérification par recette) — 4 traductions déjà vérifiées dans `fr.json`.
