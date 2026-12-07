@@ -370,6 +370,7 @@ A revoir
 validation: KO bug : le formulaire de duplication ne se referme pas même avec le bouton annulé
 
 > validation : fix §7 (2026-11-27) — payload `cancel-modal` corrigé (`'simulation'` → `'duplicateSimulation'`) ; à revérifier en recette (points 2-7).
+> validation : ✅ OK (2026-11-27) — ticket 21 validé, archivé dans `fait/`.
 
 ---
 
