@@ -68,6 +68,12 @@
                   <!-- Replace with appropriate data -->
                 </td>
                 <td>
+                  {{ simSiteName(item) }}
+                </td>
+                <td>
+                  {{ simClimaticYearName(item) }}
+                </td>
+                <td>
                   {{ item.lastModifiedDate }}
                   <!-- Replace with appropriate data -->
                 </td>
@@ -95,7 +101,7 @@
 
                   <v-icon
                     medium
-                    color="green"
+                    :color="item.loaded ? 'white' : 'green'"
                     background-color="green"
                     @click="editItem('simulation', item)"
                   >
@@ -103,7 +109,7 @@
                   </v-icon>
                   <v-icon
                     medium
-                    color="grey"
+                    :color="item.loaded ? 'white' : 'grey'"
                     @click="duplicateItem(item)"
                   >
                     mdi-content-copy
@@ -111,6 +117,7 @@
                   <v-icon
                     v-if="!item.loaded"
                     small
+                    :color="item.loaded ? 'white' : 'grey'"
                     @click="deleteSimulation(item)"
                   >
                     mdi-delete
@@ -551,6 +558,11 @@
         return [
           { text: this.$t('workspace.content.datatables.simulation.header.name'), value: 'name' },
           { text: this.$t('workspace.content.datatables.simulation.header.description'), value: 'description' },
+          { text: this.$t('workspace.content.datatables.simulation.header.site'), value: 'site' },
+          {
+            text: this.$t('workspace.content.datatables.simulation.header.climatic_year'),
+            value: 'climaticYear',
+          },
           {
             text: this.$t('workspace.content.datatables.simulation.header.lastModifiedDate'),
             value: 'lastModifiedDate',
@@ -626,6 +638,17 @@
     },
     methods: {
       ...mapActions('workspace', { loadSimulator: 'loadSimulator' }),
+
+      simSiteName(item) {
+        const site =
+          this.$store.state.referential.sites.find((s) => s.id === item.site) ||
+          (this.workspace.sites || []).find((s) => s.id === item.site)
+        return site ? site.name : '—'
+      },
+      simClimaticYearName(item) {
+        const cy = this.getClimaticYearById(item.climaticYear)
+        return cy ? cy.name : '—'
+      },
 
       loadSimulation(simulation) {
         this.loadSimulator(simulation)

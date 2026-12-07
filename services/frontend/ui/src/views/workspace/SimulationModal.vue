@@ -23,6 +23,42 @@
             v-model="simulation.description"
             label="Description"
           />
+          <v-select
+            v-model="siteId"
+            :items="siteList"
+            :label="$t('workspace.content.datatables.simulation.create.dialog.site')"
+            item-text="name"
+            item-value="id"
+            clearable
+            @change="handleSiteChange"
+          >
+            <template v-slot:item="{ item }">
+              <base-metadata-tooltip
+                :description="item.description"
+                :source="item.source"
+                :updated-at="item.updated_at"
+              >
+                {{ item.name }}
+              </base-metadata-tooltip>
+            </template>
+          </v-select>
+          <v-select
+            v-model="climaticYearId"
+            :items="climaticYears"
+            :label="$t('workspace.content.datatables.simulation.create.dialog.climatic_year')"
+            item-text="name"
+            item-value="id"
+            clearable
+          >
+            <template v-slot:item="{ item }">
+              <base-metadata-tooltip
+                :description="item.description"
+                :updated-at="item.updated_at"
+              >
+                {{ item.name }}
+              </base-metadata-tooltip>
+            </template>
+          </v-select>
         </v-card-text>
         <v-card-actions>
           <v-spacer />
@@ -48,6 +84,7 @@
 </template>
 
 <script>
+  import { mapGetters } from 'vuex'
   import { deepCopy } from '@/plugins/utils'
   import { defaultSoldedStock } from '@/store/modules/report'
 
@@ -63,6 +100,9 @@
     data() {
       return {
         simulation: {},
+        siteId: null,
+        climaticYearId: null,
+        climaticYears: [],
         valid: true,
         rules: {
           required: (value) => !!value || this.$t('validation.required'),
@@ -76,11 +116,28 @@
         handler(newValue, oldValue) {
           if (newValue != null) {
             this.simulation = deepCopy(newValue)
+            // pré-rempli : site + année climatique (simulation existante, mode édition)
+            this.siteId = newValue.site || null
+            this.climaticYearId = newValue.climaticYear || null
+            if (this.siteId) {
+              this.climaticYears = this.getClimaticYearList(this.siteId)
+            }
           }
         },
       },
     },
+    computed: {
+      ...mapGetters('referential', {
+        siteList: 'siteList',
+        getClimaticYearList: 'climaticYearList',
+      }),
+    },
     methods: {
+      handleSiteChange(id) {
+        // même pattern que SticModal : changement de site → ré-initialiser l'année
+        this.climaticYearId = null
+        this.climaticYears = id ? this.getClimaticYearList(id) : []
+      },
       cancelModal() {
         this.clearItem()
         this.$emit('cancel-modal', 'simulation')
@@ -88,6 +145,9 @@
       clearItem() {
         this.$refs.simulationForm.reset()
         this.simulation = {}
+        this.siteId = null
+        this.climaticYearId = null
+        this.climaticYears = []
       },
       saveItem() {
         if (this.$refs.simulationForm.validate()) {
@@ -120,6 +180,8 @@
           }
           sim.name = this.simulation.name
           sim.description = this.simulation.description
+          sim.site = this.siteId
+          sim.climaticYear = this.climaticYearId
 
           this.$emit('add-item', { dialogName: 'simulation', item: deepCopy(sim) })
           this.$toast({

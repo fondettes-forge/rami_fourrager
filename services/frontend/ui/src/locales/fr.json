@@ -822,6 +822,8 @@
           "header": {
             "name": "Nom",
             "description": "Description",
+            "site": "Site",
+            "climatic_year": "Année climatique",
             "lastModifiedDate": "Dernière Mise à jour",
             "actions": "Actions"
           },
@@ -832,7 +834,9 @@
               "btn_create": "Créer",
               "btn_cancel": "Annuler",
               "add_success": "La simulation est créée",
-              "add_error": "La simulation n'a pas été créée"
+              "add_error": "La simulation n'a pas été créée",
+              "site": "Site",
+              "climatic_year": "Année climatique"
             }
           },
           "duplicate": {
