@@ -16,10 +16,10 @@
 ### 1.2 C'est le ticket 1
 
 Cette demande est **strictement identique** au ticket 1
-([ticket-1-carte-ration-introuvable.md](ticket-1-carte-ration-introuvable.md))
-côté Troupeau : les cartes rations créées dans *Mes configurations* ne
+([ticket-1-carte-ration-introuvable.md](fait/ticket-1-carte-ration-introuvable.md))
+côté Troupeau : les cartes rations créées dans _Mes configurations_ ne
 s'affichent pas dans le select « Ajouter un aliment » de
-*Troupeau → lot → Aliments* (getters `classicFeedList` / `concentratedFeedList`
+_Troupeau → lot → Aliments_ (getters `classicFeedList` / `concentratedFeedList`
 cassés par `mergeLists` sur liste référentielle vide + typo `state.feed_types`
 dans `concentratedFeedList`).
 

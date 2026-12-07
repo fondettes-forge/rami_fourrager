@@ -19,22 +19,21 @@ non affiché dans le select « stock correspondant ». Les deux sont implément�
 - Nouveau bloc `v-sheet` en haut du formulaire (visible **en création uniquement**,
   masqué en édition via `copyDisabled` — même pattern que `AnimalProfileModal`)
   contenant :
-  - un `v-autocomplete` `feedItemToCopy` sur `classicFeeds` (les cartes custom
-    du workspace, getter `getClassicFeeds`), `return-object` + `clearable` ;
+  - un `v-autocomplete` `feedItemToCopy` sur **`classicFeedList`** (getter
+    `referential/classicFeedList` = **cartes du référentiel + cartes custom**,
+    la même fusion que le select « Ajouter un aliment » du Troupeau),
+    `return-object` + `clearable` ;
   - un bouton **« Copier »** (`$t('btn.copy')`) désactivé tant que `feedItemToCopy` est vide.
 - `copyFeedItem()` : pré-remplit `feedItem` avec `name + ' (copie)'`,
   `correspondingStock` et `nutritional_values` (deepCopy) de la source, puis vide
   le select pour pouvoir choisir une autre source.
+  **La source peut être une carte du référentiel** (ex. un foin INRAE) **ou une
+  carte custom** — la copie devient une carte custom dans `workspace.classicFeeds`.
 - `saveItem()` : supprime `id` avant l'`add-item` (ticket 1 §2.4 — les ids custom
   sont dérivés à la volée, jamais persistés).
 - Le bouton icône « copier » du datatable (ticket 5, `copyItem` dans
   `Content.vue`) **reste** — les deux chemins coexistent (icône = copie directe
   pré-remplie ; bloc du formulaire = choix explicite d'une source).
-
-**Fichier** : `src/store/modules/workspace.js`
-
-- Nouveau getter `getClassicFeeds` : `state.workspace.classicFeeds || []`
-  (liste des cartes custom, pour le `v-autocomplete`).
 
 **i18n** : `fr.json` → `classicFeed.create.dialog.subheader.copy` (« Copier une
 carte ration existante ») + `classicFeed.create.dialog.feed_to_copy` (« Carte
@@ -65,11 +64,10 @@ ration à copier (source) »). La clé `btn.copy` existe déjà (« Copier »).
 
 ### 7.4 Fichiers impactés
 
-| Fichier                                    | Changement                                                                 |
-| ------------------------------------------ | -------------------------------------------------------------------------- |
-| `src/views/workspace/ClassicFeedModal.vue` | bloc « copier » (a) + slots nom+code (b) + `copyFeedItem` + `copyDisabled` |
-| `src/store/modules/workspace.js`           | getter `getClassicFeeds`                                                   |
-| `src/locales/fr.json`                      | 2 clés i18n (`subheader.copy`, `feed_to_copy`)                             |
+| Fichier                                    | Changement                                                                                                               |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `src/views/workspace/ClassicFeedModal.vue` | bloc « copier » (a, sur `classicFeedList` = référentiel + custom) + slots nom+code (b) + `copyFeedItem` + `copyDisabled` |
+| `src/locales/fr.json`                      | 2 clés i18n (`subheader.copy`, `feed_to_copy`)                                                                           |
 
 ---
 

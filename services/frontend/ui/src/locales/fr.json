@@ -939,7 +939,11 @@
               "btn_cancel": "Annuler",
               "correspondingStock": "Stock correspondant",
               "name": "Nom de la ration",
-              "nutritional_values": "Valeurs nutritionnelles de la ration"
+              "nutritional_values": "Valeurs nutritionnelles de la ration",
+              "subheader": {
+                "copy": "Copier une carte ration existante"
+              },
+              "feed_to_copy": "Carte ration à copier (source)"
             }
           }
         },

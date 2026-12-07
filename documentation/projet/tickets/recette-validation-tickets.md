@@ -44,7 +44,9 @@ il faut améliorer les commandes make d'update pour pouvoir update un seul fichi
 
 > validation : KO - on peut pas copier depuis une autre carte ration mais il faut pourvoir choisir une carte ration à copier dans le formulaire de création comme pour les baguettes. - les codes du stock correspondant doivent être affiché dans le select en bout de ligne>
 
-**fix 2026-11-27 (ticket 1 §7)** : (a) bloc « Copier une carte ration existante » ajouté en haut du formulaire (v-autocomplete sur `classicFeeds` + bouton Copier, pattern AnimalProfileModal) ; (b) le select « Stock correspondant » affiche maintenant **nom + code** (ex. « Foin (FH) ») via des slots, le modèle reste le code. À re-valider : ouvrir _Mes configurations → Mes cartes rations → Ajouter_ → choisir une carte dans le bloc copier → vérifier le pré-remplissage + le code en bout de ligne.
+**fix 2026-11-27 (ticket 1 §7)** : (a) bloc « Copier une carte ration existante » ajouté en haut du formulaire (v-autocomplete sur `classicFeedList` = **référentiel + custom** + bouton Copier, pattern AnimalProfileModal) ; (b) le select « Stock correspondant » affiche maintenant **nom + code** (ex. « Foin (FH) ») via des slots, le modèle reste le code.
+
+> **validation : ✅ OK (2026-11-27)** — ticket 1 validé, **archivé dans [fait/](fait/)**.
 
 ---
 

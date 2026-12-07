@@ -15,11 +15,11 @@
 
 Deux grandes familles d'items alimentaires, plus les pâtures :
 
-| Famille | Codes de stock | Unité | Saisie dans le lot |
-|---|---|---|---|
+| Famille                                       | Codes de stock                        | Unité           | Saisie dans le lot            |
+| --------------------------------------------- | ------------------------------------- | --------------- | ----------------------------- |
 | **Fourrages** (cartes rations « classiques ») | `FH` `FL` `EH` `EM` `EL` `AS` `STRAW` | tMS (STRAW : t) | **proportion %** de la ration |
-| **Concentrés** | `RC` `RP` | qtx | **quantité kg brut/animal/j** |
-| **Pâtures** | `P` (pas un stock) | kgMS/ha/j | proportion % (pâturage) |
+| **Concentrés**                                | `RC` `RP`                             | qtx             | **quantité kg brut/animal/j** |
+| **Pâtures**                                   | `P` (pas un stock)                    | kgMS/ha/j       | proportion % (pâturage)       |
 
 Le **lien central** entre un aliment et un stock est le champ
 **`stock_correspondant`** (colonne `stock_correspondant` du référentiel, ou
@@ -36,7 +36,7 @@ quel stock** la consommation d'un aliment est comptabilisée.
 4. **Consommation** : calculée par lot, par période, via `stock_correspondant`.
 5. **Stock final** : `initial + production − consommation`
    (`getFinalStockByBarnStockItem`).
-6. **Bilan** : lignes du tableau *STOCKS ET COUTS* (`getStockNcoastData` →
+6. **Bilan** : lignes du tableau _STOCKS ET COUTS_ (`getStockNcoastData` →
    `getClassicFeedsStock` / `getConcentratedFeedsStock` / `getStrawStock`).
 7. **Coûts** : achat/vente/coût de production par code (`soldedStock[code]`).
 
@@ -47,38 +47,45 @@ quel stock** la consommation d'un aliment est comptabilisée.
 C'est le cycle de référence, le plus abouti.
 
 ### 1.1 Définition
+
 - **Référentielle** : ligne dans `fichier_type_ration.csv` (nom, 9 valeurs
   nutritionnelles, `stock_correspondant`). Ex. « Foin bonne qualité » → `FH`,
   « Ensilage de maïs/sorgho » → `EM`.
-- **Custom** : carte ration créée dans *Mes configurations → Mes cartes rations*
+- **Custom** : carte ration créée dans _Mes configurations → Mes cartes rations_
   (`workspace.classicFeeds`), avec un `correspondingStock` choisi parmi les codes.
-  (cf. [ticket 1](tickets/ticket-1-carte-ration-introuvable.md).)
+  (cf. [ticket 1](tickets/fait/ticket-1-carte-ration-introuvable.md).)
 
 ### 1.2 Création / saisie
+
 - Référentielle : chargée depuis l'API (synchronisation incrémentale par
   `lastConnectionDate`).
 - Custom : formulaire `ClassicFeedModal.vue` (nom + stock correspondant + valeurs
   nutritionnelles), validé (`correspondingStock` doit exister).
 
 ### 1.3 Stock initial
+
 - Saisi dans la **Grange** (table des stocks, `initialStocks[code].quantity`), en **tMS**.
 
 ### 1.4 Production
+
 - Calculée par `dispatchProductionByPeriod` : pour chaque baguette de l'assolement,
   `production (tMS/ha) × surface` par période, groupée par `farming_method` (= code
   de stock). Stockée dans `barn.stockByPeriod[période].stock[]`.
 
 ### 1.5 Consommation
+
 - Saisie dans le lot : **proportion %** de la ration (`batch.classicFeeds`).
 - Calcul : `proportion % × besoinMS (kgMS/animal/j)` → `getBatchConsumption`
   (comparaison `type.correspondingStock === code`) → `getConsumptionForOthers`.
   Multipliée par le nombre d'animaux × jours, `/1000` (kg→tMS).
 
 ### 1.6 Stock final
+
 - `getFinalStockByBarnStockItem` : `initial + production − consommation`.
 
 ### 1.7 Bilan & coûts
-- Ligne dans *STOCKS ET COUTS* via `getClassicFeedsStock` (catégorie `1_fourrage`) :
+
+- Ligne dans _STOCKS ET COUTS_ via `getClassicFeedsStock` (catégorie `1_fourrage`) :
   nom, stock initial, production, consommation, stock final, achat.
 - Coûts via `soldedStock[code]` (purchaseCost, sale, costOfSell, productionCost).
 - Apparaît dans le graphique « Évolution des stocks » (`getStockEvolution`).
@@ -94,11 +101,13 @@ autres stocks. (cf. [ticket 2](tickets/ticket-2-paille-stocks-couts.md) /
 [ticket 8](tickets/ticket-8-paille-aucune-conso.md).)
 
 ### 2.1 Définition
+
 - Ligne référentielle « **Paille** » dans `fichier_type_ration.csv` avec
   `stock_correspondant = STRAW` (ajout ticket 2/8).
 - Custom : comme tout fourrage (carte ration `correspondingStock = STRAW`).
 
 ### 2.2 Stock initial
+
 - ⚠️ **Champ dédié** dans la Grange (« Stock de paille disponible au 1er janvier »),
   **pas** une ligne du tableau des stocks. Unité : **tonnes** (ticket 3).
 - ⚠️ La table des stocks de la Grange **filtre explicitement** `STRAW` (et RC/RP)
@@ -106,12 +115,14 @@ autres stocks. (cf. [ticket 2](tickets/ticket-2-paille-stocks-couts.md) /
 - ⚠️ Migration kg→t à la charge (`setBarn`, seuil > 1000) — ticket 3.
 
 ### 2.3 Production
+
 - ⚠️ **Calcul dédié** `setTotalStrawStock` : somme, sur les baguettes de
   l'assolement, `rendement paille (kg/ha) × surface / 1000` (t). Le rendement paille
   vient de la colonne `Rdt_paille` du référentiel baguettes, mappée sur
   `Stic.rendement`. **Pas** par le mécanisme `stockByPeriod` des autres stocks.
 
 ### 2.4 Consommation — **deux sorties**
+
 - **Paille alimentation** : `getConsumptionForOthers(sim, 'STRAW')` — la paille
   distribuée comme aliment (proportion %, comme un fourrage).
 - **Paille logement (litière)** : `getConsumptionOfNonFoodStraw` —
@@ -119,16 +130,18 @@ autres stocks. (cf. [ticket 2](tickets/ticket-2-paille-stocks-couts.md) /
   automatiquement selon le type de logement et la présence, **sans** saisie.
 
 ### 2.5 Stock final
+
 - `initial + production − (conso aliment + conso logement)`
   (`getFinalStockByBarnStockItem`, cas `STRAW`).
 
 ### 2.6 Bilan & coûts
-- ⚠️ **Deux sous-lignes** dans *STOCKS ET COUTS* (`getStrawStock`, catégorie
+
+- ⚠️ **Deux sous-lignes** dans _STOCKS ET COUTS_ (`getStrawStock`, catégorie
   `3_straw`) :
-  - *Paille (alimentation)* — porte stock initial, production, stock final ;
-  - *Paille (logement)* — porte la consommation litière ;
-  - + une **ligne cachée de synthèse** (totaux, coûts, export) → pas de double
-    comptage.
+  - _Paille (alimentation)_ — porte stock initial, production, stock final ;
+  - _Paille (logement)_ — porte la consommation litière ;
+  - - une **ligne cachée de synthèse** (totaux, coûts, export) → pas de double
+      comptage.
 - ⚠️ **Coûts non séparés** aliment/logement : un seul jeu `soldedStock['STRAW']`.
 - Apparaît dans le graphique « Évolution des stocks » (`getStockEvolution` inclut
   `STRAW`).
@@ -142,6 +155,7 @@ catégorie « à part entière » comme le cycle de référence.
 ## 3. Concentrés (RC, RP)
 
 ### 3.1 Définition
+
 - Lignes dans `fichier_aliments_concentres.csv` (nom, UFL/UFV/PDIN/PDIE/PDIinf,
   `stock_correspondant`).
 - ⚠️ **Pas de cartes custom concentrées** de la même manière que les fourrages :
@@ -150,16 +164,19 @@ catégorie « à part entière » comme le cycle de référence.
   produit.)
 
 ### 3.2 Stock initial
+
 - Saisi dans la Grange via **champs dédiés** : « Stock de concentrés énergétiques »
   (`RC`) et « protéiques » (`RP`), en **qtx**. (⚠️ pas dans le tableau des stocks,
   qui les filtre.)
 
 ### 3.3 Production
+
 - ⚠️ **Partielle** : `dispatchProductionByPeriod` produit les récoltes grain en
   `qtx/ha` (commentaire « pour récoltes grain : qtx/ha »). La production grain
   alimente `RC`/`RP` dans `stockByPeriod`.
 
 ### 3.4 Consommation
+
 - Saisie dans le lot : **quantité en kg brut/animal/j** (`batch.concentratedFeeds`),
   **pas** une proportion %.
 - Calcul : `getBatchConcentratedConsumption` (somme des quantités dont
@@ -167,9 +184,11 @@ catégorie « à part entière » comme le cycle de référence.
   (`getConsumptionForConcentrated`).
 
 ### 3.5 Stock final
+
 - `initial + production − consommation` (même formule que les fourrages).
 
 ### 3.6 Bilan & coûts
+
 - Lignes via `getConcentratedFeedsStock` (catégorie `2_concentrated`), en **qtx**.
 - Coûts via `soldedStock[code]`.
 - ⚠️ **Non intégrés au graphique** « Évolution des stocks » (`getStockEvolution`
@@ -181,6 +200,7 @@ affichage graphique incomplets. (Option de passage en tonnes →
 [backlog BL-1](tickets/BACKLOG.md).)
 
 ### 3.7 ⚠️ Cas des tourteaux (colza, soja, …) — **non abouti** (ticket 12)
+
 - Dans `fichier_aliments_concentres.csv`, les lignes « Tourteau de colza/soja »,
   « Luzerne déshydratée », « Lupin », « Céréales AB » ont **`stock_correspondant`
   vide** → elles sont **distribuables** dans le lot mais **ne remontent dans aucun
@@ -200,24 +220,29 @@ affichage graphique incomplets. (Option de passage en tonnes →
 **pâturée sur place** par période.
 
 ### 4.1 Définition
+
 - Types de pâture dans `fichier_type_pature.csv` + ligne « Pâture » dans
   `fichier_type_ration.csv` (`stock_correspondant = P`).
 - ⚠️ **Ticket 14** (à clarifier) : les valeurs alimentaires des pâtures pourraient
   être déclinées VL/VA — en attente de décision INRAE.
 
 ### 4.2 Production
+
 - `getPastureProductionTotal` : production pâture par période
   (`totalAvailablePastureByPeriod`), en `kgMS/ha/j × jours`, `/1000` (tMS).
 
 ### 4.3 Consommation
+
 - `getTotalPastureConsumption` : selon la répartition des lots en pâturage par
   période, × nb animaux × jours, `/1000` (tMS).
 
 ### 4.4 Stock final
+
 - ⚠️ **Pas de stock** : `getPastureFinalStock = production − consommation`
   (surplus/perte de pâture), pas de stock initial.
 
 ### 4.5 Bilan & coûts
+
 - Traité à part dans le dimensioning / bilan (autonomie, potentialité), pas comme une
   ligne de stock classique.
 
@@ -227,13 +252,13 @@ affichage graphique incomplets. (Option de passage en tonnes →
 
 ## 5. Matrice synthèse de traçabilité
 
-| Item | Définition | Stock initial | Production | Conso aliment | Conso logement | Stock final | Bilan (STOCKS/COUTS) | Coûts | Traçabilité |
-|---|---|---|---|---|---|---|---|---|---|
-| FH/FL/EH/EM/EL/AS | ✅ | ✅ Grange (table) | ✅ stockByPeriod | ✅ proportion | — | ✅ | ✅ 1 ligne | ✅ | **complète** |
-| STRAW (paille) | ✅ | ⚠️ champ dédié (t) | ⚠️ calc dédié | ✅ proportion | ✅ automatique | ✅ | ✅ 2 sous-lignes | ⚠️ global | **partielle** |
-| RC/RP (concentrés) | ✅ | ⚠️ champs dédiés (qtx) | ⚠️ partielle (qtx/ha) | ✅ kg/an/j | — | ✅ | ✅ 1 ligne (qtx) | ✅ | **partielle** |
-| Tourteaux | ✅ | ❌ (stock_correspondant vide) | ❌ | ✅ distribués | — | ❌ | ❌ absents | ❌ | **non aboutie** (ticket 12) |
-| P (pâture) | ✅ | ❌ (pas de stock) | ✅ | ✅ pâturage | — | ⚠️ prod−conso | ⚠️ à part | ⚠️ | **spécifique** |
+| Item               | Définition | Stock initial                 | Production            | Conso aliment | Conso logement | Stock final   | Bilan (STOCKS/COUTS) | Coûts     | Traçabilité                 |
+| ------------------ | ---------- | ----------------------------- | --------------------- | ------------- | -------------- | ------------- | -------------------- | --------- | --------------------------- |
+| FH/FL/EH/EM/EL/AS  | ✅         | ✅ Grange (table)             | ✅ stockByPeriod      | ✅ proportion | —              | ✅            | ✅ 1 ligne           | ✅        | **complète**                |
+| STRAW (paille)     | ✅         | ⚠️ champ dédié (t)            | ⚠️ calc dédié         | ✅ proportion | ✅ automatique | ✅            | ✅ 2 sous-lignes     | ⚠️ global | **partielle**               |
+| RC/RP (concentrés) | ✅         | ⚠️ champs dédiés (qtx)        | ⚠️ partielle (qtx/ha) | ✅ kg/an/j    | —              | ✅            | ✅ 1 ligne (qtx)     | ✅        | **partielle**               |
+| Tourteaux          | ✅         | ❌ (stock_correspondant vide) | ❌                    | ✅ distribués | —              | ❌            | ❌ absents           | ❌        | **non aboutie** (ticket 12) |
+| P (pâture)         | ✅         | ❌ (pas de stock)             | ✅                    | ✅ pâturage   | —              | ⚠️ prod−conso | ⚠️ à part            | ⚠️        | **spécifique**              |
 
 ---
 
