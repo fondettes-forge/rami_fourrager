@@ -1,18 +1,14 @@
 # Ticket 7 — Nouvelle baguette : décliner entre années climatiques
 
 > Ticket source : [Rami-liste-tickets.md](Rami-liste-tickets.md) §7.
-> Statut : **✅ Implémenté** (B1 + B3, sans l'option 2.3) · **recette 2026-11-27 : KO** —
-> rework UI à prévoir :
-> (a) revoir la mise en page « tout à gauche » ;
-> (b) le sélecteur de baguettes à gauche = **baguette source** : cliquer « Copier » remplit le
-> formulaire de droite ;
-> (c) **définir la destination dans un autre composant** que celui de la sélection de la source ;
-> (d) pouvoir **réattribuer à n'importe quel site** et à n'importe quelle année climatique d'un
-> site sélectionné ;
-> (e) **à la modification** : pouvoir changer l'année climatique d'un site sélectionné, donc
-> changer de site et de l'année climatique associée au nouveau site.
+> Statut : **✅ Implémenté (rework UI)** · **recette 2026-11-27 : KO puis rework UI
+> validé** — rework demandé en recette :
+> bloc gauche = source (site + année + baguette + Copier) ; **nouveau bloc « Site et
+> années cible »** en dessous (site → année en cascade, non `disabled` en édition) ;
+> `copyStic()` recopie 1:1 les 13 périodes + nom « (copie) » ; année climatique cible
+> **obligatoire** (validité du modal). **Recette : ✅ OK (2026-11-27)** — à archiver.
 > Priorité : **moyenne** · Type : nouveauté
-> Date de l'analyse : 2026-11-16 · Implémenté : 2026-11-24
+> Date de l'analyse : 2026-11-16 · Implémenté : 2026-11-24 · Re-work UI : 2026-11-27
 
 ---
 
@@ -189,3 +185,41 @@ avec Antoine.**
 **Non fait** : option 2.3 (déclinaison depuis l'édition d'une baguette existante)
 — à clarifier avec Antoine avant implémentation (le bloc copier reste `disabled`
 en mode édition).
+
+## 8. Re-work UI (2026-11-27)
+
+Recette KO du 2026-11-27 : « il faut revoir l'UI, le fait d'avoir mis tout à
+gauche… la destination doit être dans un autre composant que la sélection de la
+source… on doit pouvoir réattribuer à n'importe quel site et à n'importe quelle
+année climatique d'un site sélectionné… à la modification on doit pouvoir changer
+l'année climatique d'un site sélectionné, donc changer de site et de l'année
+climatique associée au nouveau site. »
+
+**Fait** (`SticModal.vue` + `fr.json`) :
+
+- **Bloc gauche = source** : entête « Sélectionner une baguette source à
+  dupliquer » (remplace « Décliner une baguette vers une autre année climatique ») ;
+  site source + année source (cascade) + autocomplete baguette + bouton **Copier**.
+  Reste `disabled` en édition.
+- **Nouveau bloc « Site et années cible »** (sous le bloc source, au-dessus du
+  type de pâture) : 2 selects en cascade **Site cible** → **Année climatique
+  cible**. L'année cible pilote directement `stic.climatic_year_id` (v-model
+  direct) et est **obligatoire** (`rules.requiredTarget`, règle du form). En
+  création : libre (n'importe quel site/année, indépendant de la source). En
+  édition : pré-rempli avec le site/année de la baguette ; changer de site
+  ré-initialise l'année cible (les années du nouveau site).
+- **`copyStic()`** : `deepCopy` de la source → `name` suffixé « (copie) »
+  (pattern ticket 5) ; `climatic_year_id` = année **cible** (si aucune cible
+  choisie, elle garde l'année de la source) ; le bloc cible suit l'année cible
+  (site dérivé) ; les **13 périodes recopiées 1:1** depuis la source (toujours 13
+  périodes quel que soit le site — validé en recette) ; tolérance typo historique
+  `prodcution` (le form crée `prodcution`, le datatable lit `production`).
+- **Libellés** `fr.json` : `subheader.copy` → « Sélectionner une baguette source
+  à dupliquer » ; nouveaux `subheader.target` (Site et années cible),
+  `target_site`, `target_climatic_year`, `target_climatic_year_required` ;
+  `climatic_year` → « Année climatique » (le suffixe « de destination » a
+  migré dans `target_climatic_year`).
+
+**Non fait** : option 2.3 (bouton « Dupliquer vers… » depuis le datatable du
+workspace) — le point (e) de la recette est couvert par l'édition : la baguette
+existante change de site/année **en place** via le bloc cible.

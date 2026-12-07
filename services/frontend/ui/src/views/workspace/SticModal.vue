@@ -27,7 +27,7 @@
       >
         <v-card-text>
           <v-row>
-            <v-col cols="3">
+            <v-col cols="4">
               <v-sheet
                 elevation="2"
                 class="pa-6"
@@ -57,7 +57,7 @@
                     </v-select>
                     <v-select
                       v-model="climaticYear"
-                      :items="climaticYears"
+                      :items="sourceClimaticYears"
                       :label="$t('workspace.content.datatables.stic.create.dialog.climatic_year')"
                       item-text="name"
                       item-value="id"
@@ -102,9 +102,53 @@
               </v-sheet>
               <v-divider class="mt-5" />
               <v-subheader>
-                {{
-                  $t('workspace.content.datatables.stic.create.dialog.subheader.pasture_type')
-                }}
+                {{ $t('workspace.content.datatables.stic.create.dialog.subheader.target') }}
+              </v-subheader>
+              <v-sheet
+                elevation="2"
+                class="pa-6"
+              >
+                <v-select
+                  v-model="targetSiteId"
+                  :items="siteList"
+                  :label="$t('workspace.content.datatables.stic.create.dialog.target_site')"
+                  item-text="name"
+                  item-value="id"
+                  clearable
+                  @change="handleTargetSiteChange"
+                >
+                  <template v-slot:item="{ item }">
+                    <base-metadata-tooltip
+                      :description="item.description"
+                      :source="item.source"
+                      :updated-at="item.updated_at"
+                    >
+                      {{ item.name }}
+                    </base-metadata-tooltip>
+                  </template>
+                </v-select>
+                <v-select
+                  v-model="stic.climatic_year_id"
+                  :items="targetClimaticYears"
+                  :label="$t('workspace.content.datatables.stic.create.dialog.target_climatic_year')"
+                  item-text="name"
+                  item-value="id"
+                  clearable
+                  :rules="[rules.requiredTarget]"
+                >
+                  <template v-slot:item="{ item }">
+                    <base-metadata-tooltip
+                      :description="item.description"
+                      :updated-at="item.updated_at"
+                    >
+                      {{ item.name }}
+                    </base-metadata-tooltip>
+                  </template>
+                </v-select>
+              </v-sheet>
+              <v-divider class="mt-5" />
+              <v-subheader>
+                {{ $t('workspace.content.datatables.stic.create.dialog.subheader.pasture_type') }}
               </v-subheader>
               <v-sheet
                 elevation="2"
@@ -273,7 +317,9 @@
     data() {
       return {
         sticList: [],
-        climaticYears: [],
+        sourceClimaticYears: [],
+        targetSiteId: null,
+        targetClimaticYears: [],
         sticToCopy: null,
         copyDisabled: false,
         stic: {},
@@ -289,6 +335,8 @@
         valid: true,
         rules: {
           required: (value) => !!value || this.$t('validation.required'),
+          requiredTarget: (value) =>
+            !!value || this.$t('workspace.content.datatables.stic.create.dialog.target_climatic_year_required'),
           number: (value) => (!isNaN(value) && isFinite(value)) || this.$t('validation.number'),
         },
       }
@@ -301,10 +349,14 @@
             // update
             this.stic = newValue
             this.copyDisabled = true
+            // le bloc cible est pré-rempli : site + années du site de la baguette
+            const site = this.getSite(this.stic.climatic_year_id)
+            this.targetSiteId = site ? site.id : null
+            this.targetClimaticYears = site ? this.getClimaticYearList(site.id) : []
           } else {
             // create
             this.stic = {
-              climatic_year_id: 0,
+              climatic_year_id: null,
               code: '',
               name: '',
               type: '',
@@ -325,6 +377,8 @@
               resume: '',
             }
             this.copyDisabled = false
+            this.targetSiteId = null
+            this.targetClimaticYears = []
           }
         },
       },
@@ -359,11 +413,7 @@
           }
           return {}
         },
-        set(val) {
-          if (val) {
-            this.stic.climatic_year_id = val
-          }
-        },
+        set(val) {},
       },
     },
     methods: {
@@ -372,24 +422,41 @@
       },
 
       handleSiteChange(id) {
-        this.climaticYears = this.getClimaticYearList(id)
+        this.sourceClimaticYears = this.getClimaticYearList(id)
       },
       handleCYchange(id) {
-        this.stic.climatic_year_id = id
         this.sticList = this.getSticList(id)
       },
+      handleTargetSiteChange(id) {
+        // même pattern que handleSiteChange (bloc source) : le changement de site
+        // ré-initialise l'année cible et recharge les années du nouveau site
+        this.stic.climatic_year_id = null
+        this.targetClimaticYears = id ? this.getClimaticYearList(id) : []
+      },
       copyStic() {
+        if (!this.sticToCopy) {
+          return
+        }
         this.stic = deepCopy(this.sticToCopy)
-        // la baguette copiée prend l'année climatique du select destination
-        // (pas celle de la source) — ticket 7, fix B1
-        if (this.stic.climatic_year_id !== this.climaticYear) {
-          this.stic.climatic_year_id = this.climaticYear
+        // nom suffixé « (copie) » — pattern ticket 5
+        this.stic.name = this.stic.name + ' (copie)'
+        // la baguette dupliquée prend l'année climatique cible
+        // (si aucune cible choisie, elle garde l'année de la source)
+        if (this.stic.climatic_year_id === null || this.stic.climatic_year_id === 0) {
+          this.stic.climatic_year_id = this.sticToCopy.climatic_year_id
         }
-        // le site et la liste des pâtures suivent l'année climatique de destination
-        const site = this.getSite(this.climaticYear)
-        if (site && site.id) {
-          this.handleSiteChange(site.id)
-        }
+        // le bloc cible est pré-rempli avec l'année climatique cible
+        const site = this.getSite(this.stic.climatic_year_id)
+        this.targetSiteId = site ? site.id : null
+        this.targetClimaticYears = site ? this.getClimaticYearList(site.id) : []
+        // les 13 périodes sont recopiées 1:1 depuis la source
+        // (toujours 13 périodes, quel que soit le site — validé recette ticket 7)
+        this.stic.stic_periods = this.sticToCopy.stic_periods.map((p, k) => ({
+          id: k + 1,
+          period_id: k + 1,
+          production: p.production ?? p.prodcution ?? 0,
+          farming_method: p.farming_method || '',
+        }))
       },
 
       cancelModal() {

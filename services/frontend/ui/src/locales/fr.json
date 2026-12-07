@@ -898,12 +898,16 @@
               "create_title": "Créer une baguette fourrage",
               "update_title": "Modifer la baguette fourrage",
               "subheader": {
-                "copy": "Décliner une baguette vers une autre année climatique",
+                "copy": "Sélectionner une baguette source à dupliquer",
+                "target": "Site et années cible",
                 "pasture_type": "Le type de pâture (si pâture)"
               },
               "site": "Site",
-              "climatic_year": "Année climatique de destination",
+              "climatic_year": "Année climatique",
               "stic_to_copy": "Baguette source (à copier)",
+              "target_site": "Site cible",
+              "target_climatic_year": "Année climatique cible",
+              "target_climatic_year_required": "L'année climatique cible est requise",
               "pasture_select": "Choisir un type de pâture",
               "tabs": {
                 "infos": "Le détail",
