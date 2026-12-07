@@ -348,7 +348,7 @@
         }
       },
       "modal": {
-        "title": "Ajouter un nouveau Sol",
+        "title": "Allouer une surface",
         "name": "Code et Nom de la culture",
         "constraint": "Contrainte",
         "surface": "Surface"
