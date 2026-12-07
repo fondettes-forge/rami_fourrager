@@ -181,7 +181,7 @@ validation : KO mais en cours faire le point
 > il faut redéfinir la destination dans un autre composant que celui de la selection de la source.
 > on doit pouvoir réattribuer à n'import quel site et n'importe quel année climatique d'un site sélectionné.
 > A la modification on doit pouvoir changer la baguette d'année climatique d'un site sélectionné. donc on peut changer de site et d'année climatique associé au nouveau site.
-> validation : ✅ OK (2026-11-27) — rework UI (bloc source + bloc « Site et années cible ») validé, à archiver.
+> validation : ✅ OK (2026-11-27) — rework UI (bloc source + bloc « Site et années cible ») validé, archivé dans `fait/`.
 
 ---
 
