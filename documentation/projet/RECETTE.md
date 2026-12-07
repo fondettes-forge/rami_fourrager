@@ -233,7 +233,9 @@ validation : KO mais en cours faire le point
 | --- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | _Troupeau → Ajouter un lot_ (HerdModal) → survoler l'icône d'aide (❓) à droite du champ « Nombre d'animaux » | un **tooltip** s'affiche : « Pour un lot de génisses : saisir le nombre de génisses gardées (mises à la reproduction). Le nombre total de génisses est supérieur (génisses vendues + génisses gardées), c'est pourquoi le nombre d'animaux total du système apparaît supérieur. » |
 | 2   | _Troupeau → un lot → onglet Détails_ (BatchDetails) → survoler l'icône d'aide du champ « Nombre d'animaux »   | le **même tooltip** s'affiche                                                                                                                                                                                                                                                     |
-| 3   | Cliquer dans le champ                                                                                         | le champ reste fonctionnel (saisie du nombre, règles requises/entier) — le tooltip n'interfère pas                                                                                                                                                                                |
+| 3   | Cliquer dans le champ                                                                                         | le champ reste fonctionnel (saisie du nombre, règles requiées/entier) — le tooltip n'interfère pas                                                                                                                                                                                |
+
+> validation : ✅ OK (2026-11-27) — ticket 18 validé, archivé dans `fait/`.
 
 ---
 
@@ -312,6 +314,10 @@ validation : KO mais en cours faire le point
 
 > **Baguettes** (`SticModal.vue`) : **à faire** — marquer les champs obligatoires
 > (name, type, surface) de la même façon. (Groupe B avec le ticket 7.)
+
+> **validation : ✅ OK (2026-11-27)** — ticket 17 validé (partie profils animaux),
+> **archivé dans [fait/](fait/)**. La partie **baguettes** (`SticModal.vue`) reste
+> à faire (groupe B avec le ticket 7 — rework UI).
 
 ---
 
