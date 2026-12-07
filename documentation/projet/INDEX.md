@@ -51,7 +51,7 @@
 | 18  | Tooltip « nb génisses à garder »                            | Correction   | Basse     | ✅ **Fait**                      | [ticket-18](fait/ticket-18-tooltip-genisses.md)            | Devis 2025 (R11)           | **recette OK (2026-11-27)** — archivé dans [fait/](fait/) ; v-tooltip sur le champ « Nombre d'animaux » (HerdModal + BatchDetails)                                              |
 | 19  | Graphique « pâture verte disponible et besoin du troupeau » | Nouveauté    | Moyenne   | ✅ **Fait**                      | [ticket-19](fait/ticket-19-graph-pature-verte.md)          | Devis 2025 (R12)           | **recette OK (2026-11-27)** — archivé dans [fait/](fait/) ; graphique barres 2 séries sous le RotationGraph                                                                     |
 | 20  | Formulaire gestion sites (création/màj/supp + années)       | Nouveauté    | **Haute** | 🔧 **À reprendre**               | [ticket-20](ticket-20-gestion-sites.md)                    | Devis 2025 (R27)           | **recette KO (2026-11-27, détail à préciser)** ; Option A (workspace local) — implémenté 2026-11-25                                                                             |
-| 21  | Duplication de simulation (« Enregistrer-sous »)            | Nouveauté    | Moyenne   | 🔧 **À reprendre**               | [ticket-21](ticket-21-duplication-simulation.md)           | Devis 2025 (R29)           | **recette KO (2026-11-27)** : le modal de duplication ne se referme pas (même sur Annuler) ; copie profonde + modal nom — implémenté 2026-11-25                                 |
+| 21  | Duplication de simulation (« Enregistrer-sous »)            | Nouveauté    | Moyenne   | ✅ **Fait** (à archiver)         | [ticket-21](ticket-21-duplication-simulation.md)           | Devis 2025 (R29)           | **fix §7 validé 2026-11-27** (payload `cancel-modal`) ; copie profonde + modal nom — implémenté 2026-11-25                                                                      |
 | 22  | Colonne « source » pour les baguettes                       | Nouveauté    | Basse     | ✅ **Fait**                      | [ticket-22](fait/ticket-22-source-baguettes.md)            | Devis 2025 (R33)           | **recette OK (2026-11-27)** — archivé dans [fait/](fait/) ; migration `d3f8a21c9b4e` + re-seed                                                                                  |
 | 23  | Feedback login (erreur / user inexistant)                   | Bug          | Moyenne   | ✅ Implémenté                    | [ticket-23](ticket-23-feedback-login.md)                   | Devis 2025 (R38)           | `v-alert` + state.error + i18n                                                                                                                                                  |
 | 24  | Métadonnées référentiel (résumé baguette + doc injecteur)   | Nouveauté    | **Haute** | 🔧 **À reprendre**               | [ticket-24](ticket-24-metadata-referentiel.md)             | Devis 2025 (R40, ligne 39) | **recette KO (2026-11-27)** : tooltips seulement dans le workspace, pas ailleurs (selects Site/Année, tables Troupeau) ; suppression → [BL-2](BACKLOG.md)                       |
@@ -67,12 +67,12 @@
 - **✅ Fait (recette OK, archivés dans [fait/](fait/))** : 8 (tickets **1** [copie carte +
   codes select — validé 2026-11-27, §7], **9**, **11**, **17** [validation profils],
   **18** [tooltip génisses], **19**, **22**
-  - **à archiver** : **10** [périodes vides, V1+V2+V3]).
-- **🔧 À reprendre (recette KO, commentaire de validation ajouté au ticket)** : 9
+  - **à archiver** : **10** [périodes vides, V1+V2+V3], **21** [duplication simulation, fix §7 — validé 2026-11-27]).
+- **🔧 À reprendre (recette KO, commentaire de validation ajouté au ticket)** : 8
   (tickets **2+8** [bloc paille — KO en cours],
   **3** [bug paille STOCKS/COUTS], **5** [pattern duplication valeurs],
   **13** [« Autres stocks »], **20** [détail KO à préciser],
-  **21** [modal ne se referme pas], **24** [tooltips workspace-only]).
+  **24** [tooltips workspace-only]).
 - **✅ Implémenté (non validé en recette)** : 6 (tickets **4**, **12** [tourteaux RT + fix §8],
   **15**, **16**, **23** — + **14** ⏳ à clarifier INRAE) — le ticket 6 est le doublon du 1.
 - **❌ Non traité (nouveaux, recette/todo 2026-11-27)** : 4 (tickets **26** [irrigable `""`],

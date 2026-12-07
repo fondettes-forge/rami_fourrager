@@ -1,8 +1,9 @@
 # Ticket 21 — Duplication de simulation (« Enregistrer-sous »)
 
 > **Provenance** : Devis 2025 (R29) — `2025081804D_devis_Antoine_Savoie_inrae_evolution_simulation`
-> Statut : **✅ Implémenté** (2026-11-25) · **recette 2026-11-27 : KO** —
-> bug : le **formulaire de duplication ne se referme pas** même avec le bouton Annuler.
+> Statut : **✅ Implémenté** (2026-11-25) + **fix §7** (2026-11-27, recette KO) —
+> bug : le **formulaire de duplication ne se refermait pas** même avec le bouton
+> Annuler (payload `cancel-modal` = `'simulation'` au lieu de `'duplicateSimulation'`).
 > Priorité : **moyenne** · Type : nouvelle fonctionnalité
 > Date de l'analyse : 2026-11-18
 
@@ -82,3 +83,22 @@ simulation existante pour en faire une variante (ex. tester un scénario différ
 - **`loaded = false`** sur la copie : la simulation d'origine peut être chargée dans le simulateur ; la copie ne doit pas la « voler » (un seul `loaded === true` à la fois, cf. `activateSimulation`).
 - **Copie profonde** : `farm`, `barn`, `herd`, `report` sont dupliqués — muter la copie ne touche jamais la source (verrouillé par test).
 - **Pas de `id`** : les simulations du workspace sont référencées par objet (deepEqual / indexOf), pas par id — cohérent avec l'architecture verrouillée (ticket 1 §2.4).
+
+## 7. Fix — modal ne se refermait pas (2026-11-27)
+
+**Recette KO** : « le formulaire de duplication ne se referme pas même avec le
+bouton annulé ».
+
+**Cause** : `SimulationDuplicateModal.vue` (L79) émettait
+`this.$emit('cancel-modal', 'simulation')`. Le handler `closeModal(dialogName)`
+de `Content.vue` fait `this.dialogs[dialogName] = false` — la clé du dialog est
+**`duplicateSimulation`**, pas `simulation`. Résultat : `dialogs['simulation']`
+(une autre clé, déjà fermée) était mis à false, et
+`dialogs['duplicateSimulation']` restait `true` → modal jamais fermé. Le bug
+était latent sur la validation aussi : `saveItem()` émet `add-item` (duplication
+OK) puis `cancelModal()` → même mauvais payload → modal ouvert **même après
+duplication**.
+
+**Fix** (1 ligne) : `this.$emit('cancel-modal', 'duplicateSimulation')` — pattern
+des autres modals (chacun émet son propre nom de dialog : `SimulationModal` →
+`'simulation'`, `SticModal` → `'stic'`, …).

@@ -76,7 +76,7 @@
     methods: {
       cancelModal() {
         this.clearItem()
-        this.$emit('cancel-modal', 'simulation')
+        this.$emit('cancel-modal', 'duplicateSimulation')
       },
       clearItem() {
         this.$refs.duplicateForm.reset()
